@@ -1,4 +1,4 @@
-const debug = require('debug');
+const debug = require('react-native-debug');
 
 const APP_NAME = 'JsSIP';
 
@@ -8,15 +8,15 @@ module.exports = class Logger
   {
     if (prefix)
     {
-      this._debug = debug.default(`${APP_NAME}:${prefix}`);
-      this._warn = debug.default(`${APP_NAME}:WARN:${prefix}`);
-      this._error = debug.default(`${APP_NAME}:ERROR:${prefix}`);
+      this._debug = debug(`${APP_NAME}:${prefix}`);
+      this._warn = debug(`${APP_NAME}:WARN:${prefix}`);
+      this._error = debug(`${APP_NAME}:ERROR:${prefix}`);
     }
     else
     {
-      this._debug = debug.default(APP_NAME);
-      this._warn = debug.default(`${APP_NAME}:WARN`);
-      this._error = debug.default(`${APP_NAME}:ERROR`);
+      this._debug = debug(APP_NAME);
+      this._warn = debug(`${APP_NAME}:WARN`);
+      this._error = debug(`${APP_NAME}:ERROR`);
     }
     /* eslint-disable no-console */
     this._debug.log = console.info.bind(console);

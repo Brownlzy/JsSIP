@@ -19,6 +19,10 @@ const URI = require('./URI');
 
 const logger = new Logger('RTCSession');
 
+const { registerGlobals } = require('react-native-webrtc');
+
+registerGlobals();
+
 const C = {
   // RTCSession states.
   STATUS_NULL               : 0,
@@ -2884,7 +2888,7 @@ module.exports = class RTCSession extends EventEmitter
         logger.debug('emit "sdp"');
         this.emit('sdp', e);
 
-        const answer = new RTCSessionDescription({ type: 'answer', sdp: e.sdp });
+        const answer = new RTCSessionDescription({ type: 'pranswer', sdp: e.sdp });
 
         this._connectionPromiseQueue = this._connectionPromiseQueue
           .then(() =>
